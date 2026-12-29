@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bizra Sports &amp; Gaming Zone — বুকিং</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-dark: #16a34a;
+      --border: #1e293b;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 16px; line-height: 1.5; }
+    .wrap { max-width: 680px; margin: 0 auto; }
+    .header {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 14px; border-radius: 14px; margin-bottom: 14px;
+    }
+    .logo {
+      width: 52px; height: 52px; border-radius: 12px;
+      object-fit: cover; border: 1px solid var(--border); background: #0f172a;
+    }
+    .header h1 { font-size: 1.1rem; }
+    .header p { font-size: 0.85rem; color: var(--muted); }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 14px;
+    }
+    .offer-banner {
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a; padding: 10px 12px; border-radius: 10px;
+      margin-bottom: 14px; font-size: 0.9rem; display: none;
+    }
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin: 10px 0 5px; }
+    input, select {
+      width: 100%; padding: 11px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0b1220; color: var(--text);
+      font-size: 0.95rem;
+    }
+    .slots { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 6px; }
+    .slot-btn {
+      padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0b1220; color: var(--text); cursor: pointer; font-size: 0.88rem;
+    }
+    .slot-btn.active { border-color: var(--accent); background: rgba(34, 197, 94, 0.18); }
+    .price-box {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 14px; padding: 12px; border-radius: 10px;
+      background: #0b1220; border: 1px dashed var(--border);
+    }
+    .pay-info {
+      margin-top: 12px; padding: 12px; border-radius: 10px;
+      background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.3);
+      font-size: 0.88rem;
+    }
+    .btn {
+      width: 100%; margin-top: 14px; padding: 12px; border: none;
+      border-radius: 10px; background: var(--accent); color: #052e16;
+      font-weight: 700; font-size: 1rem; cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-dark); color: #fff; }
+    .msg { margin-top: 10px; font-size: 0.9rem; color: #86efac; }
+    .footer-link { text-align: center; margin-top: 10px; font-size: 0.85rem; }
+    .footer-link a { color: var(--muted); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <img class="logo" src="63678.jpg" alt="Bizra Sports Logo" onerror="this.style.display='none'" />
+      <div>
+        <h1>Bizra Sports &amp; Gaming Zone</h1>
+        <p>স্লট বুকিং ও পেমেন্ট সাবমিশন</p>
+      </div>
+    </div>
+
+    <div id="offerBanner" class="offer-banner"></div>
+
+    <form id="bookingForm" class="card">
+      <label for="customerName">আপনার নাম</label>
+      <input id="customerName" type="text" required placeholder="যেমন: মেহেদী হাসান" />
+
+      <label for="customerPhone">মোবাইল নম্বর</label>
+      <input id="customerPhone" type="tel" required placeholder="01XXXXXXXXX" />
+
+      <label for="bookingDate">তারিখ</label>
+      <input id="bookingDate" type="date" required />
+
+      <label>সময় / স্লট বেছে নিন</label>
+      <div class="slots" id="slotList"></div>
+
+      <label for="paymentMethod">পেমেন্ট মাধ্যম</label>
+      <select id="paymentMethod">
+        <option value="bKash">bKash</option>
+        <option value="Nagad">Nagad</option>
+        <option value="Cash">Cash (কাউন্টারে)</option>
+      </select>
+
+      <div class="pay-info">
+        বিকাশ/পেমেন্ট নম্বর: <strong>01308-157012</strong> (Send Money করে স্ক্রিনশট দিন)
+      </div>
+
+      <label for="screenshotInput">পেমেন্ট স্ক্রিনশট (ঐচ্ছিক)</label>
+      <input id="screenshotInput" type="file" accept="image/*" />
+
+      <div class="price-box">
+        <span>মোট ভাড়া:</span>
+        <strong id="finalPrice">৳৫০০</strong>
+      </div>
+
+      <button type="submit" class="btn">বুকিং সাবমিট করুন</button>
+      <div id="statusMsg" class="msg"></div>
+    </form>
+
+    <div class="footer-link">
+      <a href="admin.html">অ্যাডমিন প্যানেল (Admin)</a>
+    </div>
+  </div>
+
+  <script>
+    const BOOKINGS_KEY = "bsg_bookings_v2";
+    const OFFERS_KEY = "bsg_offers_v1";
+    const BASE_PRICE = 500;
+    const SLOTS = [
+      "সকাল ০৯:০০ - ১০:০০",
+      "সকাল ১০:০০ - ১১:০০",
+      "বিকাল ০৪:০০ - ০৫:০০",
+      "রাত ০৮:০০ - ০৯:০০"
+    ];
+
+    let selectedSlot = SLOTS[0];
+    let screenshotData = "";
+
+    const slotList = document.getElementById("slotList");
+    const offerBanner = document.getElementById("offerBanner");
+    const finalPriceEl = document.getElementById("finalPrice");
+    const statusMsg = document.getElementById("statusMsg");
+    const dateInput = document.getElementById("bookingDate");
+    dateInput.valueAsDate = new Date();
+
+    function getActiveOffer() {
+      try {
+        const offers = JSON.parse(localStorage.getItem(OFFERS_KEY) || "[]");
+        return offers.find(o => o && o.active) || null;
+      } catch {
+        return null;
+      }
+    }
+
+    function renderPriceAndOffer() {
+      const offer = getActiveOffer();
+      let price = BASE_PRICE;
+      if (offer) {
+        const discount = Number(offer.discountPercent || 0);
+        price = Math.max(0, Math.round(BASE_PRICE - (BASE_PRICE * discount) / 100));
+        offerBanner.style.display = "block";
+        offerBanner.textContent = `অফার চালু: ${offer.title} (${discount}% ছাড়)`;
+      } else {
+        offerBanner.style.display = "none";
+      }
+      finalPriceEl.textContent = `৳${price}`;
+      return price;
+    }
+
+    function renderSlots() {
+      slotList.innerHTML = "";
+      SLOTS.forEach(slot => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "slot-btn" + (slot === selectedSlot ? " active" : "");
+        btn.textContent = slot;
+        btn.onclick = () => {
+          selectedSlot = slot;
+          renderSlots();
+        };
+        slotList.appendChild(btn);
+      });
+    }
+
+    document.getElementById("screenshotInput").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) { screenshotData = ""; return; }
+      const reader = new FileReader();
+      reader.onload = () => { screenshotData = String(reader.result || ""); };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const price = renderPriceAndOffer();
+      const bookings = JSON.parse(localStorage.getItem(BOOKINGS_KEY) || "[]");
+      bookings.unshift({
+        id: "BK-" + Date.now(),
+        name: document.getElementById("customerName").value.trim(),
+        phone: document.getElementById("customerPhone").value.trim(),
+        date: dateInput.value,
+        slot: selectedSlot,
+        method: document.getElementById("paymentMethod").value,
+        amount: price,
+        screenshot: screenshotData,
+        status: "Pending",
+        createdAt: new Date().toISOString()
+      });
+      localStorage.setItem(BOOKINGS_KEY, JSON.stringify(bookings));
+      statusMsg.textContent = "বুকিং জমা হয়েছে! অ্যাডমিন যাচাই করে কনফার্ম করবে।";
+      e.target.reset();
+      dateInput.valueAsDate = new Date();
+      screenshotData = "";
+      renderSlots();
+    });
+
+    renderSlots();
+    renderPriceAndOffer();
+  </script>
+</body>
+</html>
